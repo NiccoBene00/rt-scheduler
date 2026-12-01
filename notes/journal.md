@@ -281,3 +281,50 @@ Each entry: what was done, decisions and why, problems, next step.
 
 **Next**
 - M8: README, `package.py`, report. Agree first who writes the prose.
+
+## 2026-12-01 — Session 8: M8 README, package.py, report draft
+
+**Done**
+- `README.md` written by Claude (user's choice): requirements, three ways
+  to run, options, task file, output, exit codes, `--plot`, tests,
+  `run_all.py`, code layout. Every example checked against a real run.
+- `scripts/package.py` typed by the user; tested on a scratch copy with a
+  placeholder PDF. Committed and pushed (`235f6af`).
+- Report draft in `../../report/main.tex` with two `--plot` figures;
+  compiles (5 pages, description on pages 1–2). Results table from
+  `run_all.py` on the 60 samples, 1 core and 2 cores × 4 heuristics.
+
+**Decisions**
+- Claude writes the README and the report prose; the user reviews and
+  corrects (user's choice; the working method still covers code).
+- The report lives outside the repo, in `project/report/` (user's choice:
+  not wanted in the repo). `package.py` takes the PDF path (`--report`,
+  default `../../report/main.pdf`) because the statement requires the PDF
+  in the zip. `CLAUDE.md` now allows writing there and the zip path.
+- The report has its own short user guide, because the evaluator may read
+  only the PDF; it leads with `python -m rtsched`, which works on every OS.
+- `package.py` uses an include list instead of the planned exclude list,
+  so stray files (PNGs, scratch scripts) cannot slip into the hand-in; the
+  zip goes outside the repo so it can never be committed.
+- `info.create_system = 3` in `package.py`: on Windows, zipfile marks entries
+  as made on Windows, and unzip then ignores the Unix mode, so `project`
+  lost its executable bit (seen in the test: `-rw-r--r--`); with the line
+  it is `-rwxr-xr-x`.
+
+**Problems**
+- The user did not see the purpose of `package.py`; explained it as the
+  tool that builds the UV zip, optional (manual zip possible).
+- First zip test: `project` not executable after unzipping (fixed above).
+
+**Observations for the report**
+- On 2 cores FF, BF and NF give the same counts as 1 core: every sample has
+  U ≤ 1 (EDF never gives 3), so they put all tasks on core 1; only WF
+  spreads them (all constrained sets become schedulable under RM).
+- Per-core classification example: `synchronous/arbitrary/taskset-0`,
+  `-a rm -m 2 -h wf`: core 2 is constrained, decided by RTA (exit 3).
+
+**Next**
+- User reviews the report; corrections, student ID, final PDF into
+  `../../report/main.pdf`, build and check the zip, final check against the
+  statement, upload.
+

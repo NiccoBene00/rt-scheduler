@@ -59,9 +59,11 @@ rt-scheduler/
 ├── tests/                   test_parsing, test_analysis, test_feasibility,
 │                            test_simulator, test_schedulability,
 │                            test_partitioner, test_cli, test_custom
-├── scripts/                 run_all.py (results table), package.py (zip)
-└── report/                  main.tex, figures/
+└── scripts/                 run_all.py (results table), package.py (zip)
 ```
+
+The report is **not in the repo** (user's choice, 2026-12-01): it lives in
+`../../report/` (`main.tex`, `figures/`, `main.pdf`), next to `code/`.
 
 Sample task sets stay in `../../tasksets test/` (outside the repo). Tests
 that use them are skipped when the folder is not found.
@@ -150,6 +152,17 @@ the feasibility interval cut to 200 units, [0, 200) when U > 1 (no busy
 period). Bars per execution stretch, triangles at releases, red cross at the
 first miss. matplotlib is imported only with `--plot`.
 
+### Hand-in zip (`scripts/package.py`)
+
+Include list, not exclude list: `project`, `README.md`,
+`requirements.txt`, `pytest.ini`, `rtsched/`, `scripts/`, `tests/`,
+`tasksets/` (without `__pycache__`, `.pytest_cache`, `*.pyc`), all at the
+root of the archive, plus the report PDF (`--report`, default
+`../../report/main.pdf`) as `report.pdf`. Stops if the PDF is missing.
+Output `-o`, default `../../rt-scheduler.zip` (outside the repo). Files in
+sorted order with a fixed date; `create_system = 3` and mode 755 on
+`project`, so `./project` stays executable after unzipping on Linux/macOS.
+
 ### Choices beyond the statement
 
 - Invalid input (missing file, malformed line, non-positive WCET or period,
@@ -174,7 +187,8 @@ first miss. matplotlib is imported only with `--plot`.
       (2026-11-23)
 - [x] M7 — Bonus visualisation (`--plot`, extra flag) (2026-11-26)
 - [ ] M8 — Report (LaTeX) + `package.py` zip, final check against the
-      statement
+      statement (README and `package.py` done 2026-12-01; report drafted,
+      under the user's review)
 
 Target: M1–M4 by 20 Nov, M5–M6 by 27 Nov, M7–M8 by 5 Dec (3 days of margin).
 
