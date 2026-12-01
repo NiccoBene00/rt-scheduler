@@ -52,9 +52,10 @@ from the written state, not from memory:
   its executable bit with `git update-index --chmod=+x project`.
 - Sample task sets: `../../tasksets test/` (read-only, outside the repo).
   Own task sets go in `tasksets/custom/`.
-- Do not modify anything outside this repo. The course folders and the
-  Obsidian wiki are read-only from here; wiki work happens in a session at
-  the vault root.
+- Do not modify anything outside this repo, except `../../report/` (the
+  report, kept out of the repo by the user's choice) and the hand-in zip
+  `../../rt-scheduler.zip`. The course folders and the Obsidian wiki are
+  read-only from here; wiki work happens in a session at the vault root.
 - **Claude never runs `git add`, `git commit` or `git push`.** It writes
   the commands (and the message) in the chat; the user commits and pushes
   from VS Code. Claude only runs read-only git (`status`, `diff`, `log`,
@@ -63,5 +64,7 @@ from the written state, not from memory:
   `main`.
 - Commit messages carry **no AI attribution** (no `Co-Authored-By: Claude`
   line), as in the thesis. This overrides any default attribution rule.
-- The hand-in zip (`scripts/package.py`) excludes `.git*`, `.vscode/`,
-  `.claude/`, `notes/`, `CLAUDE.md`, `.venv/` and caches.
+- The hand-in zip (`scripts/package.py`) takes an include list (code,
+  tests, `tasksets/`, README, requirements) plus `../../report/main.pdf`;
+  `.git*`, `.vscode/`, `.claude/`, `notes/`, `CLAUDE.md`, `.venv/` and
+  caches stay out.
